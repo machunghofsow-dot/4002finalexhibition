@@ -629,6 +629,8 @@ function buildWallGraphics() {
   g15.fillText('BILL VIOLA · 2013', 30, 140);
   g15.fillStyle = '#c0b29f'; g15.font = '400 20px "Microsoft JhengHei",sans-serif';
   g15.fillText('7-channel video · 6.5 × 6.5 × 3.5 m', 30, 184);
+  g15.fillStyle = '#c0b29f'; g15.font = '400 20px "Microsoft JhengHei",sans-serif';
+  g15.fillText('七頻道錄像：水中的夢與醒來。', 30, 228);
   wallPlane(texFromCanvas(c15), 1.9, 0.95, 23.17, 2.0, 25.90, -Math.PI / 2, { opacity: 0.95 });
 
 
@@ -1668,7 +1670,8 @@ function bindEvents() {
   $('btn-view').addEventListener('click', () => setMode(state.mode === 'walk' ? 'overview' : 'walk'));
   $('btn-plan').addEventListener('click', () => { drawPlanModal(); toggleModal('plan-modal'); });
   $('btn-about').addEventListener('click', () => toggleModal('about-modal'));
-  $('btn-sound').addEventListener('click', toggleSound);
+  const soundBtn = $('btn-sound');
+  if (soundBtn) soundBtn.addEventListener('click', toggleSound);
   $('btn-tour').addEventListener('click', () => state.tour ? endTour() : startTour(0));
   $('panel-close').addEventListener('click', closePanel);
   $('btn-plan-premium')?.addEventListener('click', () => {});
@@ -1894,7 +1897,8 @@ function toggleSound(force) {
   Audio.init();
   const on = force === true ? true : !state.soundOn;
   state.soundOn = on;
-  $('btn-sound').setAttribute('aria-pressed', on ? 'true' : 'false');
+  const soundBtn = $('btn-sound');
+  if (soundBtn) soundBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
   if (on) {
     if (Audio.ctx.state === 'suspended') Audio.ctx.resume();
     Audio.master.gain.setTargetAtTime(0.9, Audio.ctx.currentTime, 0.5);

@@ -931,7 +931,7 @@
         15,
         0.8
       ],
-      "text": "The north wall gathers five dream-images. Frames are hung on a 1.55 m centre line with generous space between them—like memories that should not touch."
+      "text": "The north wall gathers seven dream-images. Frames are hung on a 1.55 m centre line with generous space between them—like memories that should not touch."
     },
     {
       "title": "03 · The Long Wall",
@@ -944,23 +944,23 @@
         29.9,
         10.5
       ],
-      "text": "Six works run along the east wall. Small paintings are hung low; the largest works are given the widest berths. Benches face the wall, not the centre."
+      "text": "Four works run along the east wall. Small works are hung low; the larger works are given wider berths. Benches face the wall, not the centre."
     },
     {
       "title": "04 · Threshold II",
       "title_zh": "04 · 第二道門檻",
       "pos": [
         23.5,
-        12.4
+        10.8
       ],
       "look": [
-        16.0,
-        15.2
+        17.0,
+        12.5
       ],
-      "text": "The 3.8 m partition separates the painting archive from the large-work hall. The Dream Archive title sits on the north face; the visitor dream board faces the darker hall."
+      "text": "The 3.8 m partition separates the painting gallery from the lower gallery. A single 1.8 m opening leads through. The Dream Archive title faces the paintings from the south wall; the visitor dream board faces east from the west wall."
     },
     {
-      "title": "05 · The Dreaming Body",
+      "title": "05 · The Feeling of Dreams",
       "title_zh": "05 · 夢的感覺",
       "pos": [
         19.2,
