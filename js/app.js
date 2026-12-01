@@ -2056,10 +2056,13 @@ function updateMinimap() {
     px = camera.position.x; pz = camera.position.z;
   }
   const X = ox + px * s, Z = oy + pz * s;
-  const yaw = state.mode === 'walk' ? state.yaw : Math.atan2(-(controls.target.x - camera.position.x), -(controls.target.z - camera.position.z));
+  const fwd = new THREE.Vector3();
+  camera.getWorldDirection(fwd);
+  // plan is north-up; the cone's zero direction is +x (east)
+  const heading = Math.atan2(fwd.z, fwd.x);
   g.save();
   g.translate(X, Z);
-  g.rotate(-yaw);
+  g.rotate(heading);
   g.fillStyle = 'rgba(231,163,126,.18)';
   g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, 40, -0.55, 0.55); g.closePath(); g.fill();
   g.restore();
@@ -2308,7 +2311,7 @@ function updateHud() {
   const x = camera.position.x;
   let label = 'Threshold / 門檻';
   if (state.mode === 'overview') label = 'Overview / 全覽';
-  else if (z > D.objects.partition.z) label = 'Dreamscapes / 夢境景觀';
+  else if (z > D.objects.partition.z) label = 'II. The Feeling of Dreams / II. 夢的感覺';
   else if (z > 7.14 || x > 7.3) label = 'I. The Dream Archive / 夢的檔案';
   $('hud-zone').textContent = label;
 }
